@@ -194,6 +194,15 @@ the _doc_ directory; for example, _build-windows.md_ for Windows
 instructions.  As of this writing, instructions are available for
 Android, FreeBSD, NetBSD, OpenBSD, macOS (OSX), Unix, and Windows.
 
+[TIP]
+====
+The examples in this section and the next use Bitcoin Core v24.0.1.
+Starting with v29.0, Bitcoin Core uses CMake instead of Autotools.
+If you selected v29.0 or later, follow the build instructions for your
+platform in the _doc_ directory of that release, then skip ahead to
+"Running a Bitcoin Core Node."
+====
+
 Carefully review the build prerequisites, which are in the first part of
 the build documentation. These are libraries that must be present on
 your system before you can begin to compile Bitcoin. If these
