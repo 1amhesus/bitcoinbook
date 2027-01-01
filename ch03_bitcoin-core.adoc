@@ -101,6 +101,9 @@ system's responses to that command. When you see the next +$+ prefix,
 you'll know it's a new command and you should repeat the process.
 ====
 
+If you downloaded a source archive, extract it, change to the directory
+containing the source code, and skip to <<core_cmake_build>>.
+
 Here, we use the +git+ command to create a
 local copy ("clone") of the source code:
 
@@ -181,6 +184,61 @@ HEAD detached at v24.0.1
 nothing to commit, working tree clean
 ----
 
+[[core_cmake_build]]
+==== Building Bitcoin Core with CMake
+
+Bitcoin Core switched from Autotools to CMake in v29.0. If you chose
+an Autotools release such as v24.0.1, skip to <<core_autotools_build>>.
+
+For v29.0 and later, start in the directory that contains Bitcoin Core's
+_CMakeLists.txt_. Read the build instructions that came with your
+release and install the dependencies for the features you want. On
+Linux, see _doc/build-unix.md_. On macOS, see _doc/build-osx.md_.
+
+Use a fresh build directory for each release. Here we'll call it
+_build_. If you already have a directory with that name, choose a
+different name and use it in place of _build_ throughout this section.
+
+----
+$ cmake -S . -B build
+----
+
+The dot after +-S+ identifies the current directory as the source
+directory. The +-B+ option tells CMake where to write the build files.
+CMake checks your system and generates instructions for a build tool
+such as Make or Ninja. To have CMake invoke that tool, run:
+
+----
+$ cmake --build build
+----
+
+Once the build succeeds, run the tests with CTest:
+
+----
+$ ctest --test-dir build --output-on-failure
+----
+
+Check that CTest ran the tests and reported no failures. If it found
+no tests, check that you configured the build with tests enabled.
+
+You can try the programs without installing them. With a typical Make
+or Ninja build on Linux or macOS, check the versions of the daemon
+and its command-line client:
+
+----
+$ ./build/bin/bitcoind -version
+$ ./build/bin/bitcoin-cli -version
+----
+
+Do both programs report the release you selected? Typing +bitcoind+
+alone might run a copy you installed earlier. Giving the path selects
+the executable you just built.
+
+Skip ahead to <<running_core_node>>. When following the examples from
+this directory, use +./build/bin/bitcoind+ and +./build/bin/bitcoin-cli+
+in place of +bitcoind+ and +bitcoin-cli+.
+
+[[core_autotools_build]]
 ==== Configuring the Bitcoin Core Build
 
 The((("Bitcoin Core", "compiling from source code", "configuring build", id="bitcoin-core-compile-configure")))((("compiling Bitcoin Core from source code", "configuring build", id="compile-bitcoin-core-configure")))((("source code, compiling Bitcoin Core", "configuring build", id="source-code-compile-configure")))((("configuring", "Bitcoin Core build", id="configure-build"))) source code includes documentation, which
@@ -345,6 +403,7 @@ $ which bitcoin-cli
 /usr/local/bin/bitcoin-cli
 ----
 
+[[running_core_node]]
 === Running a Bitcoin Core Node
 
 Bitcoin's ((("Bitcoin Core", "nodes", "running", id="bitcoin-core-nodes-running")))((("nodes", "running", id="nodes-running")))((("running nodes", id="running-nodes")))peer-to-peer
